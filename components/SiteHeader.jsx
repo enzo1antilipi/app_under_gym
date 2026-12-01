@@ -1,4 +1,6 @@
-import './SiteHeader.module.css'; /*CSS con los estilos y modificaciones*/
+import styles from './SiteHeader.module.css'; /*CSS con los estilos y modificaciones*/
+import SiteBody from './admin/estadisticas/StatsSummary.jsx'; /*importando el componente SiteBody para mostrar las estadisticas*/
+import Link from "next/link";
 
 /*configuraciones de telefono*/
 <head>
@@ -6,20 +8,20 @@ import './SiteHeader.module.css'; /*CSS con los estilos y modificaciones*/
 </head>
 
 export default function SiteHeader() {
-  return <header>
+  return <header className={styles.header}>
     
-    <img src="/logo.png" alt="Logo"/>
+    <img className={styles.logo} src="/logo.png" alt="Logo"/>
     
-    <strong>
+    <strong className={styles.title}>
       UnderGym
     </strong>
 
-    <h2>
+    <h2 className={styles.subtitle}>
       Patrocinado por: Aventrix
     </h2>
 
-    <h3>
-      Stats
+    <h3 className={styles.stats}>
+      <Link class="nav-link" href="./admin/stats">Stats</Link>
     </h3>
 
   </header>; 
